@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — ede.ncraft</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 4rem);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-bottom: 1rem;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 3rem;
+    }
+
+    .price-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2rem 1.8rem;
+      position: relative;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .price-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #0a0a0f;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.25rem 1rem;
+    }
+
+    .price-type {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .price-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .price-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      min-height: 60px;
+    }
+
+    .price-amount {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .price-amount span {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .price-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+      margin-bottom: 1.8rem;
+    }
+
+    .price-features {
+      list-style: none;
+      margin-bottom: 2rem;
+    }
+
+    .price-features li {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .price-features li i {
+      color: var(--accent);
+      font-size: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* ADD-ONS */
+    .addons {
+      max-width: 1000px;
+      margin: 0 auto 3rem;
+      padding: 0 3rem;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .addon-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+
+    .addon-item:hover { border-color: var(--accent); }
+
+    .addon-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .addon-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .addon-price {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* NOTES */
+    .notes-box {
+      max-width: 1000px;
+      margin: 0 auto 5rem;
+      padding: 0 3rem;
+    }
+
+    .notes-inner {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 3rem;
+    }
+
+    .note-item { }
+
+    .note-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .note-text {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .pricing-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
+      .addons { padding: 0 1.5rem; }
+      .addons-grid { grid-template-columns: 1fr; }
+      .notes-box { padding: 0 1.5rem; }
+      .notes-inner { grid-template-columns: 1fr; }
+      .page-hero { padding-top: calc(var(--nav-height) + 2rem); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">ede<span>.</span>ncraft</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="pricing.html" class="active">Pricing</a></li>
+    <li><a href="tos.html">ToS</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="commission.html">Commission</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="tos.html">Terms of Service</a>
+  <a href="faq.html">FAQ</a>
+  <a href="commission.html">Commission</a>
+</div>
+
+<div class="page-hero">
+  <p class="section-title">Rates</p>
+  <h1 class="section-heading">Pricing</h1>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <p style="color:var(--text-secondary); font-size:0.88rem;">All prices are starting rates. Final quotes depend on complexity, fur type, and features. Fill out the commission form for an exact quote.</p>
+</div>
+
+<!-- PRICING CARDS -->
+<!-- UPDATE PRICES TO MATCH YOUR ACTUAL RATES -->
+<div class="pricing-grid">
+
+  <div class="price-card">
+    <p class="price-type">Entry</p>
+    <h2 class="price-name">Toony Head</h2>
+    <p class="price-desc">Simple toony style head with standard features. Great for first-time commissioners.</p>
+    <p class="price-amount">$350 <span>USD</span></p>
+    <p class="price-note">Starting rate — final quote varies</p>
+    <ul class="price-features">
+      <li><i class="fa-solid fa-check"></i> Foam base sculpt</li>
+      <li><i class="fa-solid fa-check"></i> Fleece or short fur</li>
+      <li><i class="fa-solid fa-check"></i> Mesh eyes (1 color)</li>
+      <li><i class="fa-solid fa-check"></i> Basic jawset</li>
+      <li><i class="fa-solid fa-check"></i> Up to 3 colors</li>
+    </ul>
+    <a href="commission.html" class="btn btn-outline" style="width:100%; justify-content:center;">Get a Quote</a>
+  </div>
+
+  <div class="price-card featured">
+    <div class="featured-badge">Most Popular</div>
+    <p class="price-type">Standard</p>
+    <h2 class="price-name">Realistic Head</h2>
+    <p class="price-desc">A detailed, expressive head with airbrushed markings and custom follow-me eyes.</p>
+    <p class="price-amount">$600 <span>USD</span></p>
+    <p class="price-note">Starting rate — final quote varies</p>
+    <ul class="price-features">
+      <li><i class="fa-solid fa-check"></i> Carved foam base</li>
+      <li><i class="fa-solid fa-check"></i> Long or medium fur</li>
+      <li><i class="fa-solid fa-check"></i> Follow-me eyes</li>
+      <li><i class="fa-solid fa-check"></i> Moveable jaw</li>
+      <li><i class="fa-solid fa-check"></i> Airbrush shading</li>
+      <li><i class="fa-solid fa-check"></i> Up to 5 colors</li>
+    </ul>
+    <a href="commission.html" class="btn btn-primary" style="width:100%; justify-content:center;">Get a Quote</a>
+  </div>
+
+  <div class="price-card">
+    <p class="price-type">Bundle</p>
+    <h2 class="price-name">Partial Suit</h2>
+    <p class="price-desc">Head + handpaws + tail — everything you need for a convention-ready partial.</p>
+    <p class="price-amount">$900 <span>USD</span></p>
+    <p class="price-note">Starting rate — final quote varies</p>
+    <ul class="price-features">
+      <li><i class="fa-solid fa-check"></i> Everything in Standard</li>
+      <li><i class="fa-solid fa-check"></i> Handpaws (1 pair)</li>
+      <li><i class="fa-solid fa-check"></i> Matching tail</li>
+      <li><i class="fa-solid fa-check"></i> Sleeve/arm warmers</li>
+      <li><i class="fa-solid fa-check"></i> Padded packaging</li>
+    </ul>
+    <a href="commission.html" class="btn btn-outline" style="width:100%; justify-content:center;">Get a Quote</a>
+  </div>
+
+</div>
+
+<!-- ADD-ONS -->
+<div class="addons">
+  <p class="section-title">Extras</p>
+  <h2 class="section-heading" style="font-size:1.5rem;">Add-Ons</h2>
+  <div class="addons-grid">
+    <div class="addon-item">
+      <div><p class="addon-name">LED Eyes</p><p class="addon-sub">Battery-powered, color of choice</p></div>
+      <span class="addon-price">+$80</span>
+    </div>
+    <div class="addon-item">
+      <div><p class="addon-name">Feetpaws</p><p class="addon-sub">Slip-on style, padded sole</p></div>
+      <span class="addon-price">+$150</span>
+    </div>
+    <div class="addon-item">
+      <div><p class="addon-name">Extra Tail</p><p class="addon-sub">Second style or color variant</p></div>
+      <span class="addon-price">+$60</span>
+    </div>
+    <div class="addon-item">
+      <div><p class="addon-name">Cooling Fan</p><p class="addon-sub">Built into head, USB rechargeable</p></div>
+      <span class="addon-price">+$50</span>
+    </div>
+    <div class="addon-item">
+      <div><p class="addon-name">Rush Fee</p><p class="addon-sub">Priority slot, under 8 weeks</p></div>
+      <span class="addon-price">+20%</span>
+    </div>
+    <div class="addon-item">
+      <div><p class="addon-name">Complex Markings</p><p class="addon-sub">High-detail airbrushing</p></div>
+      <span class="addon-price">+$50–100</span>
+    </div>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div class="notes-box">
+  <div class="notes-inner">
+    <div class="note-item">
+      <p class="note-title">Payment</p>
+      <p class="note-text">50% deposit required upfront to secure your slot. Remaining 50% is due before shipping. PayPal or bank transfer only.</p>
+    </div>
+    <div class="note-item">
+      <p class="note-title">Timeline</p>
+      <p class="note-text">Standard commissions take 10–16 weeks. Rush slots are available for an additional fee. WIP updates are posted to Telegram &amp; Instagram.</p>
+    </div>
+    <div class="note-item">
+      <p class="note-title">Shipping</p>
+      <p class="note-text">All items are shipped tracked &amp; insured. Shipping cost is added at checkout and varies by destination. International orders accepted.</p>
+    </div>
+    <div class="note-item">
+      <p class="note-title">Refunds</p>
+      <p class="note-text">Deposits are non-refundable once work has begun. Please read the full Terms of Service before commissioning.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="footer-logo">ede.ncraft</span>
+  <div class="social-links">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <div class="footer-links">
+    <a href="tos.html">ToS</a>
+    <a href="commission.html">Commission</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 ede.ncraft — All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

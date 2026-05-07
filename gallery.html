@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery — ede.ncraft</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 4rem);
+      padding-bottom: 2rem;
+      text-align: center;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+
+    .page-hero .section-heading { font-size: 2.5rem; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem auto 3rem;
+      max-width: 1100px;
+      padding: 0 3rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 1.2rem;
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* MASONRY-STYLE GALLERY */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+
+    .gallery-item.tall { grid-row: span 2; }
+
+    .gallery-item:hover { border-color: var(--accent); }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+      min-height: 280px;
+    }
+
+    .gallery-item.tall img { min-height: 580px; }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-placeholder {
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      gap: 0.6rem;
+    }
+
+    .gallery-item.tall .gallery-placeholder { min-height: 580px; }
+    .gallery-placeholder i { font-size: 2.5rem; }
+    .gallery-placeholder span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,0.85) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-info h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .gallery-info p {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-top: 0.2rem;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 1px solid var(--border);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -2.5rem;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .lightbox-close:hover { color: var(--accent); }
+
+    @media (max-width: 768px) {
+      .page-hero { padding: calc(var(--nav-height) + 2rem) 1.5rem 1.5rem; }
+      .filter-bar { padding: 0 1.5rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); padding: 0 1.5rem; }
+      .gallery-item.tall { grid-row: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">ede<span>.</span>ncraft</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="tos.html">ToS</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="commission.html">Commission</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="tos.html">Terms of Service</a>
+  <a href="faq.html">FAQ</a>
+  <a href="commission.html">Commission</a>
+</div>
+
+<div class="page-hero">
+  <p class="section-title">Portfolio</p>
+  <h1 class="section-heading">Commission Gallery</h1>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <p style="color:var(--text-secondary); font-size:0.9rem; max-width:500px; margin:0 auto;">Every piece below was made by hand, start to finish. Click any image to view full size.</p>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterGallery('all', this)">All Work</button>
+  <button class="filter-btn" onclick="filterGallery('head', this)">Heads</button>
+  <button class="filter-btn" onclick="filterGallery('partial', this)">Partials</button>
+  <button class="filter-btn" onclick="filterGallery('wip', this)">WIPs</button>
+</div>
+
+<!--
+  HOW TO ADD YOUR PHOTOS:
+  1. Put your images in the /images/ folder
+  2. Replace <div class="gallery-placeholder"> with:
+     <img src="images/your-photo.jpg" alt="Description" />
+  3. Change data-category to: head | partial | wip
+  4. Update the .gallery-info title and type text
+  Add class="tall" to gallery-item for portrait images to span 2 rows
+-->
+<div class="gallery-grid" id="galleryGrid">
+
+  <div class="gallery-item tall" data-category="head">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>Commission #001</h3><p>Fursuit Head</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="head">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>Commission #002</h3><p>Fursuit Head</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="partial">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>Commission #003</h3><p>Partial Suit</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="wip">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>WIP Preview</h3><p>Work in Progress</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-item tall" data-category="partial">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>Commission #005</h3><p>Partial Suit</p></div>
+    </div>
+  </div>
+
+  <div class="gallery-item" data-category="head">
+    <div class="gallery-placeholder"><i class="fa-solid fa-paw"></i><span>Add Photo</span></div>
+    <div class="gallery-overlay">
+      <div class="gallery-info"><h3>Commission #006</h3><p>Fursuit Head</p></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <button class="lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+    <img src="" id="lightboxImg" alt="Gallery image" />
+  </div>
+</div>
+
+<footer style="margin-top:5rem;">
+  <span class="footer-logo">ede.ncraft</span>
+  <div class="social-links">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <div class="footer-links">
+    <a href="tos.html">ToS</a>
+    <a href="commission.html">Commission</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 ede.ncraft — All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  function filterGallery(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.gallery-item').forEach(item => {
+      item.style.display = (cat === 'all' || item.dataset.category === cat) ? '' : 'none';
+    });
+  }
+
+  // Lightbox for real images
+  document.querySelectorAll('.gallery-item img').forEach(img => {
+    img.addEventListener('click', () => {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+</script>
+</body>
+</html>

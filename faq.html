@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — ede.ncraft</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 4rem);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-bottom: 1rem;
+    }
+
+    .faq-content {
+      max-width: 760px;
+      margin: 3rem auto 5rem;
+      padding: 0 3rem;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.4rem 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .faq-q-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      font-weight: 400;
+    }
+
+    .faq-question:hover .faq-q-text { color: var(--accent); }
+
+    .faq-icon {
+      color: var(--accent);
+      font-size: 0.9rem;
+      transition: transform 0.3s;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s;
+    }
+
+    .faq-item.open .faq-answer { max-height: 400px; }
+
+    .faq-answer-inner {
+      padding-bottom: 1.4rem;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+    }
+
+    .faq-category {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 3rem 0 0.5rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-category:first-of-type { margin-top: 0; }
+
+    @media (max-width: 768px) {
+      .page-hero { padding-top: calc(var(--nav-height) + 2rem); }
+      .faq-content { padding: 0 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">ede<span>.</span>ncraft</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="tos.html">ToS</a></li>
+    <li><a href="faq.html" class="active">FAQ</a></li>
+    <li><a href="commission.html">Commission</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="tos.html">Terms of Service</a>
+  <a href="faq.html">FAQ</a>
+  <a href="commission.html">Commission</a>
+</div>
+
+<div class="page-hero">
+  <p class="section-title">Questions</p>
+  <h1 class="section-heading">Frequently Asked</h1>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <p style="color:var(--text-secondary); font-size:0.88rem;">Can't find your answer here? Reach out on Discord or Instagram and I'll get back to you.</p>
+</div>
+
+<div class="faq-content">
+
+  <p class="faq-category">Commissions</p>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Are commissions currently open?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Commission status is announced on my Instagram and Telegram. If the commission form on this site is active, slots are open. I typically open new slots every few months.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">How do I start a commission?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Fill out the commission form on this site. I'll review your request and get back to you within 48 hours with a quote. If you'd like to proceed, I'll send a deposit invoice to confirm your slot.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Do you take complex character designs?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Yes! Highly detailed characters with lots of markings, horns, fins, or unusual features are welcome. These do carry an additional fee for the extra time and materials. Include your full reference sheet in the commission form so I can give you an accurate quote.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Can I make changes to my design after commissioning?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Minor adjustments are fine before production begins. Once work has started, major design changes may incur additional charges and could delay your timeline. Please make sure your reference sheet is finalized before submitting.</div>
+    </div>
+  </div>
+
+  <p class="faq-category">Pricing &amp; Payment</p>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">What payment methods do you accept?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">I accept PayPal (Goods &amp; Services) and bank transfer. I do not accept personal PayPal, cash app, or cryptocurrency at this time.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Do you offer payment plans?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Currently, the standard payment structure is 50% deposit upfront and 50% before shipping. Custom payment plans are not available at this time, but this may change in the future — follow my socials for updates.</div>
+    </div>
+  </div>
+
+  <p class="faq-category">Production &amp; Shipping</p>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">How long does a commission take?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Standard commissions take 10–16 weeks, depending on the complexity of the piece and my current queue. I'll give you an estimated completion window when I accept your commission and will send WIP updates along the way.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Do you ship internationally?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Yes, international orders are welcome. Shipping costs are calculated at completion based on your location. Please note that customs fees and import duties are the responsibility of the commissioner and vary by country.</div>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question" onclick="toggleFaq(this)">
+      <span class="faq-q-text">Will I receive progress photos?</span>
+      <i class="fa-solid fa-plus faq-icon"></i>
+    </button>
+    <div class="faq-answer">
+      <div class="faq-answer-inner">Absolutely. I post regular WIP updates to my Telegram channel and Instagram. Commissioners can also request personal progress photos at key stages — just let me know your preference in the commission form.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:3.5rem; text-align:center; padding-bottom:1rem;">
+    <p style="color:var(--text-secondary); font-size:0.87rem; margin-bottom:1.5rem;">Still have a question? Come find me:</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="#" class="btn btn-outline"><i class="fa-brands fa-instagram"></i> &nbsp;Instagram</a>
+      <a href="#" class="btn btn-outline"><i class="fa-brands fa-discord"></i> &nbsp;Discord</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-logo">ede.ncraft</span>
+  <div class="social-links">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <div class="footer-links">
+    <a href="tos.html">ToS</a>
+    <a href="commission.html">Commission</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 ede.ncraft — All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

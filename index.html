@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ede.ncraft — Fursuit Artisan</title>
+  <meta name="description" content="ede.ncraft — handcrafted fursuits and partial suits. Commission a one-of-a-kind creation." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    .hero-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 700;
+      line-height: 0.9;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-name .dot { color: var(--accent); }
+
+    .hero-sub {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      font-weight: 400;
+      color: var(--text-secondary);
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      margin-top: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    .hero-scroll i { font-size: 1rem; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* BG GRID */
+    .hero-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-badge {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border: 1px solid var(--border);
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      text-align: center;
+      background: var(--bg-card);
+    }
+
+    .stat-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      display: block;
+    }
+
+    .about-image-box {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-image-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .about-image-placeholder i { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+    .about-image-placeholder span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    .image-accent {
+      position: absolute;
+      bottom: -1px; right: -1px;
+      width: 40%;
+      height: 40%;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    /* PREVIEW GALLERY */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .preview-item {
+      position: relative;
+      aspect-ratio: 1;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.25s;
+    }
+
+    .preview-item:hover { border-color: var(--accent); }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .preview-item:hover img { transform: scale(1.05); }
+
+    .preview-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      gap: 0.5rem;
+    }
+
+    .preview-placeholder i { font-size: 2rem; }
+    .preview-placeholder span { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+    .preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,15,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .preview-item:hover .preview-overlay { opacity: 1; }
+
+    .preview-overlay span {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border-hover);
+      padding: 0.4rem 1rem;
+    }
+
+    /* SECTION SEPARATOR */
+    .sep {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* COMMISSION CTA */
+    .cta-block {
+      text-align: center;
+      padding: 5rem 3rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-block p {
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .about-image-box { aspect-ratio: 4/3; }
+      .preview-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .cta-block { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hero-grid"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="index.html">ede<span>.</span>ncraft</a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="tos.html">ToS</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="commission.html">Commission</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="tos.html">Terms of Service</a>
+  <a href="faq.html">FAQ</a>
+  <a href="commission.html">Commission</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-eyebrow">Fursuit Artisan</p>
+  <h1 class="hero-name">ede<span class="dot">.</span>ncraft</h1>
+  <p class="hero-sub">Handcrafted Fursuits &amp; Partials</p>
+  <div class="hero-cta">
+    <a href="commission.html" class="btn btn-primary">Commission Now</a>
+    <a href="gallery.html" class="btn btn-outline">View Gallery</a>
+  </div>
+  <div class="hero-scroll">
+    <i class="fa-solid fa-chevron-down"></i>
+    <span>Scroll</span>
+  </div>
+</div>
+
+<hr class="sep" />
+
+<!-- ABOUT -->
+<section>
+  <div class="about-grid">
+    <div class="about-text">
+      <span class="about-badge">About the Maker</span>
+      <h2 class="section-heading">Crafted with Care,<br />Built to Last</h2>
+      <p>Every fursuit I create starts with your vision. I work closely with each commissioner to make sure your character comes to life exactly the way you imagined — from the shape of the head to the color of every single panel of fur.</p>
+      <p>Based and shipping worldwide, I specialize in expressive fursuit heads and partials — built with quality materials, solid construction, and a whole lot of love for the craft.</p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Handmade</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">★ 5</span>
+          <span class="stat-label">Client Rating</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-image-box">
+      <!-- Replace src with your actual photo -->
+      <div class="about-image-placeholder">
+        <i class="fa-solid fa-image"></i>
+        <span>Your Photo Here</span>
+      </div>
+      <div class="image-accent"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- GALLERY PREVIEW -->
+<section>
+  <p class="section-title">Recent Work</p>
+  <h2 class="section-heading">Commission Gallery</h2>
+  <div class="preview-grid">
+    <!-- Replace these with actual <img> tags pointing to your photos -->
+    <div class="preview-item">
+      <div class="preview-placeholder"><i class="fa-solid fa-paw"></i><span>Your Work</span></div>
+      <div class="preview-overlay"><span>View</span></div>
+    </div>
+    <div class="preview-item">
+      <div class="preview-placeholder"><i class="fa-solid fa-paw"></i><span>Your Work</span></div>
+      <div class="preview-overlay"><span>View</span></div>
+    </div>
+    <div class="preview-item">
+      <div class="preview-placeholder"><i class="fa-solid fa-paw"></i><span>Your Work</span></div>
+      <div class="preview-overlay"><span>View</span></div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:2.5rem;">
+    <a href="gallery.html" class="btn btn-outline">Full Gallery &nbsp;→</a>
+  </div>
+</section>
+
+<hr class="sep" />
+
+<!-- COMMISSION CTA -->
+<div class="cta-block">
+  <p class="section-title" style="text-align:center;">Ready to Start?</p>
+  <h2 class="section-heading" style="text-align:center; font-size:1.6rem;">Let's Build Your Character</h2>
+  <p>Commissions are currently open. Check the pricing page for current rates, then fill out the commission form and I'll get back to you within 48 hours.</p>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a href="pricing.html" class="btn btn-outline">See Pricing</a>
+    <a href="commission.html" class="btn btn-primary">Start a Commission</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">ede.ncraft</span>
+  <div class="social-links">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <div class="footer-links">
+    <a href="tos.html">ToS</a>
+    <a href="faq.html">FAQ</a>
+    <a href="commission.html">Commission</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 ede.ncraft — All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+</script>
+</body>
+</html>

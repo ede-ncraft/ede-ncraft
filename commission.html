@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission — ede.ncraft</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .page-hero {
+      padding-top: calc(var(--nav-height) + 4rem);
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+      padding-bottom: 1rem;
+    }
+
+    .commission-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      max-width: 1050px;
+      margin: 3rem auto 5rem;
+      padding: 0 3rem;
+      align-items: start;
+    }
+
+    /* FORM */
+    .form-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-label .req { color: var(--text-secondary); }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.88rem;
+      padding: 0.75rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-input::placeholder,
+    .form-textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a96e' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-select option {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+    }
+
+    .form-textarea { resize: vertical; min-height: 110px; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      line-height: 1.6;
+    }
+
+    .form-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    .form-section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tos-agree {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .tos-agree input { margin-top: 3px; flex-shrink: 0; width:16px; height:16px; accent-color: var(--accent); cursor:pointer; }
+    .tos-agree a { color: var(--accent); text-decoration: underline; }
+
+    /* SIDEBAR */
+    .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+    }
+
+    .info-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-row span:first-child { color: var(--text-secondary); }
+    .info-row span:last-child { color: var(--text-primary); font-weight: 600; }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #4caf50;
+      margin-right: 6px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .social-connect {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .social-connect a {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    .social-connect a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    .social-connect a i { font-size: 1rem; width: 20px; text-align: center; }
+
+    /* SUCCESS STATE */
+    .success-state {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .success-state i {
+      font-size: 3rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .success-state h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.3rem;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    .success-state p {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .commission-layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+    }
+
+    @media (max-width: 768px) {
+      .page-hero { padding-top: calc(var(--nav-height) + 2rem); }
+      .commission-layout { padding: 0 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .form-card { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">ede<span>.</span>ncraft</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="pricing.html">Pricing</a></li>
+    <li><a href="tos.html">ToS</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="commission.html" class="active">Commission</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="pricing.html">Pricing</a>
+  <a href="tos.html">Terms of Service</a>
+  <a href="faq.html">FAQ</a>
+  <a href="commission.html">Commission</a>
+</div>
+
+<div class="page-hero">
+  <p class="section-title">Let's Create</p>
+  <h1 class="section-heading">Commission Form</h1>
+  <div class="divider"><span class="divider-icon">✦</span></div>
+  <p style="color:var(--text-secondary); font-size:0.88rem;">Fill out the form below and I'll get back to you within 48 hours with a quote. Please read the <a href="tos.html" style="color:var(--accent);">Terms of Service</a> before submitting.</p>
+</div>
+
+<div class="commission-layout">
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div id="formContent">
+      <p class="form-section-title">Your Information</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="name">Name <span class="req">*</span></label>
+          <input class="form-input" type="text" id="name" placeholder="Your name or alias" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email <span class="req">*</span></label>
+          <input class="form-input" type="email" id="email" placeholder="your@email.com" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="social">Social / Contact Handle</label>
+        <input class="form-input" type="text" id="social" placeholder="@username on Instagram, Discord tag, etc." />
+        <p class="form-note">Where should I reach you for updates?</p>
+      </div>
+
+      <hr class="form-divider" />
+      <p class="form-section-title">Commission Details</p>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="type">Commission Type <span class="req">*</span></label>
+          <select class="form-select" id="type" required>
+            <option value="" disabled selected>Select type...</option>
+            <option>Toony Head</option>
+            <option>Realistic Head</option>
+            <option>Partial Suit (Head + Paws + Tail)</option>
+            <option>Not sure — need a quote</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="budget">Approximate Budget</label>
+          <select class="form-select" id="budget">
+            <option value="" disabled selected>Select range...</option>
+            <option>$300 – $500</option>
+            <option>$500 – $800</option>
+            <option>$800 – $1200</option>
+            <option>$1200+</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="character">Character Name &amp; Species <span class="req">*</span></label>
+        <input class="form-input" type="text" id="character" placeholder="e.g. Kira the arctic fox" required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="refsheet">Reference Sheet Link <span class="req">*</span></label>
+        <input class="form-input" type="url" id="refsheet" placeholder="https://imgur.com/... or Google Drive link" required />
+        <p class="form-note">Please provide a full-color reference sheet. Multiple views help. No ref sheet yet? Describe your character below.</p>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="description">Character Description &amp; Notes</label>
+        <textarea class="form-textarea" id="description" placeholder="Describe your character's personality, color details, markings, or anything important for the build..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Add-ons (optional)</label>
+        <div class="checkbox-group">
+          <label class="checkbox-label"><input type="checkbox" /> LED Eyes (+$80)</label>
+          <label class="checkbox-label"><input type="checkbox" /> Feetpaws (+$150)</label>
+          <label class="checkbox-label"><input type="checkbox" /> Extra Tail (+$60)</label>
+          <label class="checkbox-label"><input type="checkbox" /> Cooling Fan (+$50)</label>
+          <label class="checkbox-label"><input type="checkbox" /> Complex Markings (+$50–100)</label>
+          <label class="checkbox-label"><input type="checkbox" /> Rush slot (under 8 weeks, +20%)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="deadline">Do you have a deadline?</label>
+        <input class="form-input" type="text" id="deadline" placeholder="e.g. Convention in March 2026, or 'no rush'" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="hear">How did you hear about me?</label>
+        <select class="form-select" id="hear">
+          <option value="" disabled selected>Select one...</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>Discord</option>
+          <option>Telegram</option>
+          <option>Word of mouth</option>
+          <option>Convention / IRL</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <hr class="form-divider" />
+
+      <div class="form-group">
+        <label class="tos-agree">
+          <input type="checkbox" id="tosAgree" required />
+          I have read and agree to the <a href="tos.html" target="_blank">Terms of Service</a>. I understand that deposits are non-refundable once work has begun.
+        </label>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; justify-content:center; margin-top:0.5rem;" onclick="submitForm()">
+        Submit Commission Request
+      </button>
+
+      <p class="form-note" style="text-align:center; margin-top:1rem;">I typically respond within 48 hours. Check your spam folder if you don't hear back.</p>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-state" id="successState">
+      <i class="fa-solid fa-circle-check"></i>
+      <h3>Request Received!</h3>
+      <p>Thank you for submitting a commission request. I'll review your details and get back to you at your email within 48 hours. In the meantime, feel free to follow along on Instagram or join the Telegram for WIP updates.</p>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="info-card">
+      <p class="info-card-title">Commission Status</p>
+      <div class="info-row">
+        <span>Status</span>
+        <span><span class="status-dot"></span>Open</span>
+      </div>
+      <div class="info-row">
+        <span>Slots Available</span>
+        <span>2 of 3</span>
+      </div>
+      <div class="info-row">
+        <span>Est. Turnaround</span>
+        <span>10–16 weeks</span>
+      </div>
+      <div class="info-row">
+        <span>Next Open Date</span>
+        <span>Check socials</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <p class="info-card-title">Quick Info</p>
+      <div class="info-row"><span>Deposit</span><span>50% upfront</span></div>
+      <div class="info-row"><span>Payment</span><span>PayPal / Bank</span></div>
+      <div class="info-row"><span>Shipping</span><span>Worldwide</span></div>
+      <div class="info-row"><span>Warranty</span><span>30 days</span></div>
+    </div>
+
+    <div class="info-card">
+      <p class="info-card-title">Connect with Me</p>
+      <div class="social-connect">
+        <!-- UPDATE THESE LINKS WITH YOUR ACTUAL SOCIAL LINKS -->
+        <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+        <a href="#"><i class="fa-brands fa-discord"></i> Discord</a>
+        <a href="#"><i class="fa-brands fa-telegram"></i> Telegram</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span class="footer-logo">ede.ncraft</span>
+  <div class="social-links">
+    <a href="#" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" title="Discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+    <a href="#" title="Telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+  </div>
+  <div class="footer-links">
+    <a href="tos.html">ToS</a>
+    <a href="faq.html">FAQ</a>
+  </div>
+  <p class="footer-copy">&copy; 2025 ede.ncraft — All rights reserved.</p>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const type = document.getElementById('type').value;
+    const character = document.getElementById('character').value.trim();
+    const refsheet = document.getElementById('refsheet').value.trim();
+    const tosAgree = document.getElementById('tosAgree').checked;
+
+    if (!name || !email || !type || !character || !refsheet) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    if (!tosAgree) {
+      alert('Please agree to the Terms of Service before submitting.');
+      return;
+    }
+
+    // Show success
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successState').style.display = 'block';
+
+    // NOTE: To actually send email/form data, connect this to:
+    // - Formspree (formspree.io) — free, easy
+    // - EmailJS
+    // - A Google Form embed
+    // See the README for instructions.
+  }
+</script>
+</body>
+</html>
